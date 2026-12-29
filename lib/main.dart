@@ -4,6 +4,7 @@ import 'package:e_stock/view_Model/customer_viewmodel.dart';
 import 'package:e_stock/view_Model/product_viewModel.dart';
 import 'package:e_stock/view_Model/profile_viewmodel.dart';
 import 'package:e_stock/view_Model/stock_viewModel.dart';
+import 'package:e_stock/view_Model/transaction/UnloadVanViewModel.dart';
 import 'package:e_stock/views/owner/dashboard/owner_dashboard_screen.dart';
 import 'package:e_stock/views/owner/navigation/navigation_screen.dart';
 import 'package:flutter/material.dart';
@@ -28,6 +29,7 @@ void main() async {
           ),
         ),
         ChangeNotifierProvider(create: (_) => StockViewmodel()),
+        ChangeNotifierProvider(create: (_)=>UnloadVanViewModel())
       ],
       child: const MyApp(),
     ),

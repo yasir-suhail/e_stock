@@ -5,11 +5,14 @@ class StockModel {
   final int factoryStock;
   // quantity available in van
   final int vanStock;
+  //  product name
   final String productName;
+  // product packaging to store inthe stock for easy readibily
+  final String packaging;
 
   // constructor
   StockModel({
-    required this.productId,required this.factoryStock,required this.vanStock,required this.productName
+    required this.productId,required this.factoryStock,required this.vanStock,required this.productName,required this.packaging
 });
 
   // convert stockmodel into map , used when saving/updating data in firebase
@@ -18,7 +21,8 @@ class StockModel {
       'productId':productId,
       'factoryStock':factoryStock,
       'vanStock':vanStock,
-      'productName':productName
+      'productName':productName,
+      'packaging':packaging
     };
   }
 
@@ -29,7 +33,9 @@ class StockModel {
         productId: map['productId']?? '',
         productName: map['productName']?? '',
         factoryStock: map['factoryStock']??0,
-        vanStock: map['vanStock']??0);
+        vanStock: map['vanStock']??0,
+      packaging: map['packaging']??''
+    );
 
   }
 }

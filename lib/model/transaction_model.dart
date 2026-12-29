@@ -4,6 +4,7 @@ class TransactionModel {
   final String type;
   final int quantity;
   final String productName;
+  final String packaging;
 
   //used for sale
   final String? customerId;
@@ -23,6 +24,7 @@ class TransactionModel {
     required this.type,
     required this.date,
     required this.productName,
+    required this.packaging,
     this.customerId,
     this.customerName,
     this.sellerId,
@@ -35,6 +37,7 @@ class TransactionModel {
       'id': id,
       'productId': productId,
       'productName': productName,
+      'packaging': packaging,
       'quantity': quantity,
       'type': type,
       'date': date,
@@ -53,6 +56,7 @@ class TransactionModel {
       id: map['id']??'',
       productId: map['productId']??'',
       productName: map['productName']??'',
+      packaging: map['packaging'] ?? '',
       quantity: map['quantity']??0,
       type: map['type'] ?? '',
       date: map['date'] ?? '',

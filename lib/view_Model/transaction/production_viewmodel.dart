@@ -29,6 +29,18 @@ class ProductionViewModel extends ChangeNotifier {
       errorMessage = null;
       notifyListeners();
 
+      // if (selectedProduct == null) {
+      //   errorMessage = 'Please select a product';
+      //   return false;
+      // }
+      //
+      // // 2. Check quantity
+      // if (quantity <= 0) {
+      //   errorMessage = 'Quantity must be greater than 0';
+      //   return false;
+      // }
+
+
       // Get current stock of the selected product
       final currentStock =
       await stockServices.getStockByProductId(productId);
@@ -38,6 +50,7 @@ class ProductionViewModel extends ChangeNotifier {
         final newStock = StockModel(
           productId: productId,
           productName: selectedProduct!.productName,
+          packaging: selectedProduct!.packaging,
           factoryStock: quantity,
           vanStock: 0,
         );
@@ -47,18 +60,21 @@ class ProductionViewModel extends ChangeNotifier {
         // If stock already exists, increase factory stock
         final updatedStock = StockModel(
           productId: currentStock.productId,
-          productName: selectedProduct!.productName,
+          productName: currentStock.productName,
+          packaging: selectedProduct!.packaging,
           factoryStock: currentStock.factoryStock + quantity,
           vanStock: currentStock.vanStock,
         );
 
         await stockServices.updateStock(updatedStock);
+
       }
 // Create production transaction
       final transaction = TransactionModel(
         id: DateTime.now().millisecondsSinceEpoch.toString(),
         productId: productId,
-        productName: selectedProduct!.productName,
+        productName: currentStock?.productName ?? selectedProduct!.productName,
+        packaging: currentStock?.packaging ?? selectedProduct!.packaging,
         type: 'Production',
         quantity: quantity,
         date: DateTime.now().toString(),

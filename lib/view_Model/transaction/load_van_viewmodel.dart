@@ -67,7 +67,8 @@ class LoadVanViewmodel extends ChangeNotifier {
       // 6. Calculate updated stock
       final updatedStock = StockModel(
         productId: currentStock.productId,
-        productName: selectedProduct!.productName,
+        productName: currentStock.productName,
+        packaging: currentStock.packaging,
         factoryStock: currentStock.factoryStock - quantity,
         vanStock: currentStock.vanStock + quantity,
       );
@@ -79,7 +80,8 @@ class LoadVanViewmodel extends ChangeNotifier {
       final transaction = TransactionModel(
         id: DateTime.now().millisecondsSinceEpoch.toString(),
         productId: productId,
-        productName: selectedProduct!.productName,
+        productName: currentStock.productName,
+        packaging: currentStock.packaging,
         quantity: quantity,
         type: 'Load Van',
         date: DateTime.now().toString(),

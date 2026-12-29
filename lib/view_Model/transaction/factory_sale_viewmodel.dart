@@ -71,7 +71,8 @@ class FactorySaleViewmodel extends ChangeNotifier {
       //calculated the updated stock
       final updatedStock = StockModel(
         productId: currentStock.productId,
-        productName: selectedProduct!.productName,
+        productName: currentStock.productName,
+        packaging: currentStock.packaging,
         factoryStock: currentStock.factoryStock - quantity,
         vanStock: currentStock.vanStock,
       );
@@ -93,6 +94,7 @@ class FactorySaleViewmodel extends ChangeNotifier {
           id: DateTime.now().millisecondsSinceEpoch.toString(),
           productId: productId,
         productName: selectedProduct!.productName,
+        packaging: selectedProduct!.packaging,
         customerId: customerId,
         customerName: customerName,
         quantity: quantity,

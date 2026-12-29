@@ -65,6 +65,7 @@ class ProductViewmodel extends ChangeNotifier {
       if (initialStock > 0) {
         final stock = StockModel(
           productName: product.productName,
+          packaging: product.packaging,
           productId: product.id,
           factoryStock: initialStock,
           vanStock: 0,
@@ -77,6 +78,7 @@ class ProductViewmodel extends ChangeNotifier {
           id: DateTime.now().millisecondsSinceEpoch.toString(),
           productId: product.id,
           productName: product.productName,
+          packaging: product.packaging,
           type: 'Opening Stock',
           quantity: initialStock,
           date: DateTime.now().toString(),
